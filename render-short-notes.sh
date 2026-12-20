@@ -4,13 +4,13 @@ set -eo pipefail
 PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # Папки исходников и результатов по умолчанию.
-INPUT_DIR="$PROJECT_DIR/short-notes"
-OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/short-notes-pdf}"
+INPUT_DIR="$PROJECT_DIR/input"
+OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_DIR/output-pdf}"
 PLOTTER=false # true включает экспорт SVG для плоттера при запуске без флагов.
-PLOTTER_OUTPUT_DIR="${PLOTTER_OUTPUT_DIR:-$PROJECT_DIR/short-notes-plotter}"
+PLOTTER_OUTPUT_DIR="${PLOTTER_OUTPUT_DIR:-$PROJECT_DIR/output-plotter}"
 
-# Основное рабочее дерево генератора с актуальной сборкой CLI.
-GENERATOR_DIR="${GENERATOR_DIR:-$HOME/IdeaProjects/konspekt-generator}"
+# По умолчанию генератор находится рядом с этим проектом.
+GENERATOR_DIR="${GENERATOR_DIR:-$PROJECT_DIR/../konspekt-generator}"
 CLI="$GENERATOR_DIR/dist-node/cli/index.js"
 FONT="$GENERATOR_DIR/public/fonts/Pecita.ttf"
 
@@ -57,10 +57,10 @@ while (($#)); do
       cat <<'EOF'
 Использование: ./render-short-notes.sh [--plotter] [--plotter-output ПАПКА] [--] [ИМЯ_ФАЙЛА ...]
 
-Без имён файлов рендерит все .md и .txt из short-notes.
-Формат по умолчанию задаёт PLOTTER в начале скрипта. При PLOTTER=false сохраняет PDF в short-notes-pdf.
+Без имён файлов рендерит все .md и .txt из input.
+Формат по умолчанию задаёт PLOTTER в начале скрипта. При PLOTTER=false сохраняет PDF в output-pdf.
 --plotter         Сохраняет страницы SVG в отдельной подпапке для каждой темы.
---plotter-output  Папка для результатов плоттера (по умолчанию short-notes-plotter).
+--plotter-output  Папка для результатов плоттера (по умолчанию output-plotter).
 EOF
       exit 0
       ;;
