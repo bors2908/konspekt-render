@@ -1,0 +1,9 @@
+.DS_Store
+/short-notes/*
+!/short-notes/класть_md_файлы_сюда
+/images/*
+!/images/класть_картинки_сюда
+/short-notes-pdf/*
+!/short-notes-pdf/здесь_будут_pdf
+/short-notes-plotter/*
+!/short-notes-plotter/здесь_будут_svg
