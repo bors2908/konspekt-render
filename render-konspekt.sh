@@ -22,11 +22,11 @@ PARAGRAPH_GAP="${PARAGRAPH_GAP:-}" # Дополнительный интерва
 BLOCK_GAP_BEFORE="${BLOCK_GAP_BEFORE:-0}" # Дополнительный отступ в мм перед формулой или рисунком.
 BLOCK_GAP_AFTER="${BLOCK_GAP_AFTER:-0}"   # Дополнительный отступ в мм после формулы или рисунка.
 PAGE_NUMBERS=false # true включает номера страниц.
-DRAW_GRID="${DRAW_GRID:-false}" # true рисует клетку.
-DRAW_RULE="${DRAW_RULE:-false}" # true рисует красную линию.
+DRAW_GRID="${DRAW_GRID:-true}" # false отключает клетку в PDF.
+DRAW_RULE="${DRAW_RULE:-true}" # false отключает красную линию в PDF.
 
-# Параметры почерка. Seed задаёт воспроизводимый рисунок штрихов.
-SEED=20260830
+# Параметры почерка.
+SEED="$(date +%s)" # Для воспроизводимого вывода задайте фиксированное целое число, например 20260830.
 BLOTS=true         # false отключает кляксы.
 FIXES=true         # false отключает описки и зачёркивания.
 
@@ -55,7 +55,7 @@ while (($#)); do
       ;;
     -h|--help)
       cat <<'EOF'
-Использование: ./render-short-notes.sh [--plotter] [--plotter-output ПАПКА] [--] [ИМЯ_ФАЙЛА ...]
+Использование: ./render-konspekt.sh [--plotter] [--plotter-output ПАПКА] [--] [ИМЯ_ФАЙЛА ...]
 
 Без имён файлов рендерит все .md и .txt из input.
 Формат по умолчанию задаёт PLOTTER в начале скрипта. При PLOTTER=false сохраняет PDF в output-pdf.
